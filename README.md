@@ -1,68 +1,222 @@
-# **VR Study on Perception of Vehicle Deceleration**
+# Perceiving Vehicle Deceleration in Virtual Reality
 
-Welcome to the repository for our Unity-based VR study, which investigates how distance and deceleration rates influence pedestrians' ability to perceive vehicle slowing. This project combines immersive technologies and human perception research to enhance understanding of pedestrian decision-making in road-crossing scenarios.
+**A virtual reality research platform for investigating human perception of vehicle motion.**
 
-![Perception of Vehicle Deceleration Image](./Images/Image_1.png)
+Developed using Unity and C# at the University of Iowa.
 
-## Background & Motivation
-Inspired by previous research where vehicles yielded to pedestrians, we observed that participants crossed earlier when vehicles decelerated gradually compared to abrupt stops. However, the time difference in crossing decisions was much smaller than the difference in stopping times between gradual and abrupt deceleration.
+![Unity](https://img.shields.io/badge/Unity-2021.3-000000?style=flat-square&logo=unity)
+![C#](https://img.shields.io/badge/C%23-Programming-512BD4?style=flat-square)
+![Virtual Reality](https://img.shields.io/badge/Virtual%20Reality-XR-355C7D?style=flat-square)
+![Research Software](https://img.shields.io/badge/Research-Software-355C7D?style=flat-square)
 
-This prompted us to investigate whether gradual deceleration is harder to perceive, especially when vehicles begin slowing from a greater distance. The study examines how visual cues—such as motion, optic flow, and perspective—impact pedestrians' perception of deceleration in VR environments.
+## Overview
 
-## Experiment Overview
-Participants observed a virtual vehicle approaching them while wearing a VR headset. They were tasked with pressing a trigger button when they noticed the vehicle begin to decelerate. During the experiment, we recorded the following variables to gain deeper insights:
+How do pedestrians determine whether an approaching vehicle 
+is slowing down?
 
-* **Response Time:** Time taken by participants to detect deceleration.
-* **Visual Angle:** Angular size of the vehicle from the participant's viewpoint.
-* **Rate of Change of Visual Angle:** How quickly the visual angle changes as the vehicle approaches.
-* **Tau:** Time-to-contact based on optical flow.
-* **Tau-dot:** Rate of change of tau, providing additional temporal information.
+This project investigates how humans perceive changes in
+vehicle motion using controlled virtual reality experiments.
+The platform simulates approaching vehicles under different
+motion and environmental conditions, allowing researchers
+to examine how visual information influences the detection
+of vehicle deceleration.
 
-The experiment consisted of 160 trials presented to participants in a random order. In half of these trials, the vehicle moved at a constant velocity without decelerating. In the other half, the vehicle decelerated with parameters chosen randomly from predefined categories, ensuring each category was sampled 10 times.
+Developed in Unity, the system integrates vehicle motion
+simulation, experimental trial management, VR interaction,
+and behavioral and optical data collection within a
+controlled experimental environment.
 
-### Trial Parameters
+The project brings together computer science, perceptual
+psychology, and human factors research to study the
+perception of motion in pedestrian-vehicle interactions.
 
-| **Velocity (m/s)**    | **Deceleration (m/s²)** | **Movement with Constant Velocity** |                   | **Movement with Deceleration** |                   | **Total**         |                   |
-|------------------------|--------------------------|-----------------------|-------------------|------------------|-------------------|-------------------|-------------------|
-|                        |                          | **Distance (m)**      | **Time (s)**      | **Distance (m)** | **Time (s)**      | **Distance (m)**  | **Time (s)**      |
-| 8.37 (18.72 mph)      | -1.4                   | 95                 | 11.35              | 25               | 5.98              | 120             | 17.33              |
-| 10.58 (23.67 mph)      | -1.4                   | 80                 | 7.56              | 40               | 7.56              | 120             | 15.12              |
-| 13.04 (29.17 mph)      | -3.4*                   | 95                 | 7.29              | 25               | 3.83              | 120             | 11.12              |
-| 16.49 (36.89 mph)      | -3.4*                   | 80                 | 4.85              | 40               | 4.85              | 120             | 9.70              |
-| 15.17 (33.93 mph)      | -4.6**                  | 95                 | 6.26              | 25               | 3.30              | 120             | 9.56              |
-| 19.18 (42.90 mph)      | -4.6**                  | 80                 | 4.17              | 40               | 4.17              | 120             | 8.34              |
-| 17.46 (39.06 mph)      | -6.1***                 | 95                 | 5.44              | 25               | 2.86              | 120             | 8.30              |
-| 22.09 (49.41 mph)      | -6.1***                 | 80                 | 3.62              | 40               | 3.62              | 120             | 7.24              |
+## Simulation Preview
 
-\* Safe | \** Average Driver Max | \*** Reasonably Skilled Driver Max
+The experimental platform includes three virtual
+environments designed to provide different sources of
+visual information.
 
-**Key Design Considerations**
-* **Randomization:** Ensured unbiased presentation of constant velocity and deceleration trials.
-* **Realism:** Selected values align with real-world driving conditions to maintain ecological validity.
-* **Environmental Settings:** Three distinct environmental conditions to assess how visual cues affect the perception of vehicle deceleration.    
-    * **Air:** Only the vehicle is present, with no additional environmental elements.
-    * **Ground:** A planar surface and sky are added to provide a visible horizon line.
-    * **Road:** A fully realistic environment is created, including a road and all associated elements.
+### Air
+
+An isolated vehicle presented without a surrounding
+ground surface or environmental reference.
 
 <div align="center">
    <h3>Condition: Air | V = 13.04 m/s | D = -3.4 m/s^2 </h3>
   <img src="./Images/AIR.gif" alt="Condition:AIR" />
 </div>
 
+### Ground
+
+A vehicle approaching across a ground surface with a
+visible horizon, providing additional spatial references.
+
 <div align="center">
    <h3>Condition: Ground | V = 15.17 m/s | D = 0 m/s^2 </h3>
   <img src="./Images/GROUND.gif" alt="Condition:GROUND" />
 </div>
 
+### Road
+
+A road environment containing contextual visual
+information associated with real-world traffic scenarios.
+
 <div align="center">
    <h3>Condition: Road | V = 17.46 m/s | D = -6.1 m/s^2 </h3>
   <img src="./Images/ROAD.gif" alt="Condition:ROAD" />
 </div>
-   
 
-## Current Status & Applications
-* The results are currently being analyzed, with a manuscript in preparation.
-* **Potential Applications:**
-    * **Traffic Safety:** Enhancing crosswalk designs and vehicle behavior to improve pedestrian safety.
-    * **Autonomous Vehicles:** Informing deceleration patterns that are intuitive for pedestrians to interpret.
-    * **Virtual Reality & Simulation:** Contributing to driving simulators and pedestrian safety training programs that replicate realistic deceleration scenarios.
+## Technical Features
+
+- **Vehicle Motion Simulation**  
+  Controlled vehicle trajectories with different initial
+  velocities, deceleration rates, and stopping distances.
+
+- **Virtual Environment Development**  
+  Multiple immersive environments designed to manipulate
+  the availability of visual information.
+
+- **Experimental Trial Management**  
+  Randomized presentation of constant-velocity and
+  decelerating vehicle trajectories.
+
+- **VR Interaction**  
+  Controller-based participant responses for recording
+  the detection of changes in vehicle motion.
+
+- **Behavioral Data Collection**  
+  Recording of participant responses, response times, and
+  trial conditions.
+
+- **Haptic Feedback**  
+  Controller-based haptic feedback using the Meta XR
+  Haptics SDK, providing tactile confirmation when
+  participants press the trigger button to register
+  a response.
+  
+## Experimental Design
+
+Participants observe an approaching vehicle through a
+virtual reality headset and respond when they perceive
+the vehicle beginning to slow down.
+
+The experiment manipulates several properties of vehicle
+motion and visual context.
+
+| Variable | Conditions |
+| --- | --- |
+| Visual environment | Air, Ground, Road |
+| Deceleration magnitude | 1.4, 3.4, 4.6, 6.1 m/s² |
+| Deceleration distance | 25 m, 40 m |
+| Vehicle motion | Constant velocity, deceleration |
+
+## System Workflow
+
+```mermaid
+flowchart TD
+    A[Experimental Configuration] --> B[Trial Management]
+    B --> C[Vehicle Motion Simulation]
+    B --> D[Virtual Environment]
+    C --> E[VR Presentation]
+    D --> E
+    E --> F[Participant Response]
+    C --> G[Optical Variable Computation]
+    F --> H[Data Collection]
+    G --> H
+    H --> I[Behavioral and Perceptual Analysis]
+```
+
+The platform controls the experimental conditions,
+presents vehicle trajectories, records participant
+responses, and computes optical variables for subsequent
+analysis.
+
+## Getting Started
+
+### Prerequisites
+
+- Unity Hub
+- Unity Editor 2021.3.26f1
+- Meta Quest 3 or compatible VR headset
+- Meta XR Haptics SDK
+- Required Unity and XR packages
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/ImanNoferesti/Deceleration_Study_VR.git
+   ```
+
+2. Open Unity Hub.
+
+3. Add the `Deceleration` directory as an existing
+   Unity project.
+
+4. Open the project using the required Unity Editor
+   version and allow Unity to resolve its dependencies.
+
+### Installing the Meta XR Haptics SDK
+
+The experimental platform uses the Meta XR Haptics SDK
+to provide tactile feedback when participants press
+the controller trigger to register a response.
+
+The required package is included in the repository
+and must be imported into the Unity project.
+
+1. In Unity, navigate to **Window > Package Manager**.
+2. Click the **+** button in the upper-left corner.
+3. Select **Add package from disk...**
+4. Navigate to the following file:
+
+   ```text
+   com.meta.xr.sdk.haptics/package.json
+   ```
+
+5. Select `package.json` and open it.
+6. Wait for Unity to install the package and resolve
+   its dependencies.
+
+**Important:** Keep the `com.meta.xr.sdk.haptics`
+directory in its original location to preserve the
+local package reference.
+
+### Running the Experiment
+
+1. Connect and configure your VR headset.
+2. Open the appropriate experimental scene in Unity.
+3. Enter Play Mode.
+4. Verify that the headset display, controller tracking,
+   trigger input, and haptic feedback are functioning
+   correctly before conducting an experimental session.
+
+## Research Applications
+
+This platform provides an experimental framework for
+investigating questions related to:
+
+- Human perception and decision-making
+- Pedestrian-vehicle interaction
+- Vehicle motion and yielding behavior
+- Human factors and transportation safety
+- Human interaction with automated vehicles
+- Virtual reality as a behavioral research tool
+
+## Research Status
+
+This repository contains software developed as part of
+ongoing research on human perception of vehicle
+deceleration at the University of Iowa.
+
+Publication information will be added when the associated
+manuscript becomes available.
+
+## Developer
+
+**Iman Noferesti**  
+Computer Science PhD Researcher  
+University of Iowa
+
+[Personal Website](https://imannoferesti.com) ·
